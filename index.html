@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Minweb de Diego — Una experiencia digital personal basada en ideas, observación, confianza y contradicciones.">
+  <meta name="author" content="Diego Periañez">
+  <title>🔓 Diego — Acceso Desbloqueado</title>
+
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;1,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-awakening">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Ambient Visual Aura & Canvas Layer -->
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="glow-orb orb-blue"></div>
+    <div class="glow-orb orb-purple"></div>
+    <div class="glow-grid"></div>
+    <div class="glow-scanline"></div>
+  </div>
+
+  <!-- Custom Cursor Glow (Desktop) -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Floating HUD / Status Bar -->
+  <header class="hud-header" id="hud-header" role="banner">
+    <div class="hud-container">
+      <div class="hud-left">
+        <div class="access-pill" id="access-pill" role="status" aria-live="polite">
+          <svg class="lock-icon unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            <circle cx="12" cy="16" r="1"></circle>
+          </svg>
+          <span class="access-text"><strong class="access-highlight">ACCESO:</strong> <span id="hud-access-status">DESBLOQUEADO // NIVEL 01</span></span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <span class="hud-chapter-label" id="hud-chapter-label" aria-live="polite">01 // ENTRAR</span>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" class="hud-btn sound-toggle-btn" id="sound-btn" aria-label="Activar/Desactivar sonido de interfaz">
+          <span class="btn-icon" id="sound-icon">🔇</span>
+          <span class="btn-text">AUDIO</span>
+        </button>
+        <button type="button" class="hud-btn index-toggle-btn" id="index-toggle-btn" aria-expanded="false" aria-controls="chapter-drawer" aria-label="Abrir índice de capítulos">
+          <span class="btn-icon">☰</span>
+          <span class="btn-text">ÍNDICE</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Hero / Awakening Screen -->
+  <section class="hero-awakening" id="hero-awakening" aria-label="Secuencia de Apertura">
+    <div class="awakening-backdrop"></div>
+    <div class="awakening-content">
+      <!-- Geometric Nexus / Signal -->
+      <div class="nexus-signal" id="nexus-signal" aria-hidden="true">
+        <div class="nexus-core"></div>
+        <div class="nexus-ring ring-1"></div>
+        <div class="nexus-ring ring-2"></div>
+        <div class="nexus-brackets"></div>
+      </div>
+
+      <!-- Awakening Staggered Typography -->
+      <div class="awakening-text-block">
+        <p class="awakening-line line-1" id="awakening-line-1">
+          <span>NO SÉ EXACTAMENTE QUÉ VINISTE A BUSCAR.</span>
+        </p>
+        <p class="awakening-line line-2" id="awakening-line-2">
+          <span>SI QUIERES CONOCERME, EMPIEZA POR AQUÍ.</span>
+        </p>
+      </div>
+
+      <!-- Unlock Door Trigger -->
+      <div class="awakening-trigger-wrap" id="awakening-trigger-wrap">
+        <button type="button" class="unlock-btn" id="unlock-btn" aria-label="Abrir experiencia y explorar la mente de Diego">
+          <span class="unlock-btn-bg"></span>
+          <span class="unlock-btn-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+          </span>
+          <span class="unlock-btn-text">ABRIR ACCESO</span>
+          <span class="unlock-btn-hint">[ESPACIO]</span>
+        </button>
+        <p class="awakening-subhint">Un espacio oscuro que se va revelando.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side Floating Chapter Rail (Desktop / Tablet) -->
+  <nav class="chapter-dock" id="chapter-dock" aria-label="Navegación rápida de capítulos">
+    <div class="dock-inner">
+      <a href="#cap-01" class="dock-item active" data-chapter="01" aria-label="Capítulo 01: Entrar">
+        <span class="dock-number">01</span>
+        <span class="dock-tooltip">Entrar</span>
+      </a>
+      <a href="#cap-02" class="dock-item" data-chapter="02" aria-label="Capítulo 02: Observar">
+        <span class="dock-number">02</span>
+        <span class="dock-tooltip">Observar</span>
+      </a>
+      <a href="#cap-03" class="dock-item" data-chapter="03" aria-label="Capítulo 03: Confiar">
+        <span class="dock-number">03</span>
+        <span class="dock-tooltip">Confiar</span>
+      </a>
+      <a href="#cap-04" class="dock-item" data-chapter="04" aria-label="Capítulo 04: Permanecer">
+        <span class="dock-number">04</span>
+        <span class="dock-tooltip">Permanecer</span>
+      </a>
+      <a href="#cap-05" class="dock-item" data-chapter="05" aria-label="Capítulo 05: Las Versiones">
+        <span class="dock-number">05</span>
+        <span class="dock-tooltip">Las Versiones</span>
+      </a>
+      <a href="#cap-06" class="dock-item" data-chapter="06" aria-label="Capítulo 06: Contradicciones">
+        <span class="dock-number">06</span>
+        <span class="dock-tooltip">Contradicciones</span>
+      </a>
+      <a href="#cap-07" class="dock-item" data-chapter="07" aria-label="Capítulo 07: Soñar">
+        <span class="dock-number">07</span>
+        <span class="dock-tooltip">Soñar</span>
+      </a>
+      <a href="#cap-08" class="dock-item" data-chapter="08" aria-label="Capítulo 08: Los Colores">
+        <span class="dock-number">08</span>
+        <span class="dock-tooltip">Los 3 Colores</span>
+      </a>
+      <a href="#cap-09" class="dock-item" data-chapter="09" aria-label="Capítulo 09: Lo Que No Ves">
+        <span class="dock-number">09</span>
+        <span class="dock-tooltip">Lo Que No Ves</span>
+      </a>
+      <a href="#cap-10" class="dock-item" data-chapter="10" aria-label="Capítulo 10: Todavía No Termina">
+        <span class="dock-number">10</span>
+        <span class="dock-tooltip">Todavía No Termina</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Slide-out Chapter Drawer Modal -->
+  <div class="chapter-drawer-overlay" id="chapter-drawer-overlay" aria-hidden="true"></div>
+  <aside class="chapter-drawer" id="chapter-drawer" aria-label="Índice de la experiencia" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-tag">ÍNDICE DE ACCESO</span>
+        <h2 class="drawer-title">Capítulos de la Mente</h2>
+      </div>
+      <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Cerrar índice">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-desc">Esta página no se lee como un currículum. Se desbloquea por ideas.</p>
+      <ul class="drawer-list" id="drawer-list">
+        <!-- Dynamically filled with chapters and status -->
+      </ul>
+    </div>
+    <div class="drawer-footer">
+      <span class="drawer-status-summary" id="drawer-status-summary">Capítulos descubiertos: 1 / 10</span>
+    </div>
+  </aside>
+
+  <!-- MAIN EDITORIAL EXPERIENCE -->
+  <main class="main-experience" id="main-content">
+
+    <!-- CHAPTER 01: ENTRAR -->
+    <section class="chapter-section" id="cap-01" data-chapter-index="1" data-chapter-title="01 // ENTRAR">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">01</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">ENTRAR</span>
+        </div>
+
+        <h1 class="editorial-headline reveal-item">
+          Hola, soy <span class="highlight-text interactive-secret" tabindex="0" role="button" aria-haspopup="dialog" data-secret="Nombre completo registrado. Pero el nombre es la capa más superficial de una persona.">Diego</span>.
+        </h1>
+
+        <div class="editorial-body">
+          <p class="dialogue-lead reveal-item">
+            ¿Diego qué?<br>
+            <strong>Diego Periañez.</strong><br>
+            <em class="dim-text">Pero probablemente mi nombre no sea lo más interesante de mí.</em>
+          </p>
+
+          <div class="thought-card statement-card reveal-item">
+            <div class="card-glow-edge"></div>
+            <p class="lead-statement">
+              Esta página tampoco está hecha para contarte mi vida.
+            </p>
+            <p class="statement-sub">
+              No quiero que entres aquí, leas mi edad, mis gustos, mis amigos, las cosas que tengo y después digas <em>“ah, ya conozco a Diego”</em>.
+            </p>
+            <div class="card-tag">REGLA 01: NO ES UNA BIOGRAFÍA</div>
+          </div>
+
+          <p class="reveal-item emphatic-text">
+            No.<br>
+            <strong>Eso no es conocerme.</strong>
+          </p>
+
+          <div class="exploration-inquiry-box reveal-item">
+            <h3 class="inquiry-title">Quiero que entiendas:</h3>
+            <ul class="inquiry-grid">
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Cómo pienso.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Cómo veo a las personas.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Qué cosas valoro.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Qué cosas no perdono.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Qué significa para mí confiar.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Qué significa que alguien sea importante.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Qué hago cuando estoy solo.</span>
+              </li>
+              <li class="inquiry-item">
+                <span class="item-dot"></span>
+                <span>Qué versión de mí conoce cada persona.</span>
+              </li>
+              <li class="inquiry-item full-width">
+                <span class="item-dot purple"></span>
+                <span>Y, sobre todo, <strong>por qué soy como soy</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="editorial-callout reveal-item">
+            <p>Porque probablemente vas a encontrar contradicciones. Y no pasa nada.</p>
+            <p class="callout-punch">Soy una persona bastante contradictoria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: OBSERVAR -->
+    <section class="chapter-section" id="cap-02" data-chapter-index="2" data-chapter-title="02 // OBSERVAR">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">02</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">OBSERVAR</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          Mientras tú crees que sólo hablamos, <span class="highlight-blue">yo estoy observando</span>.
+        </h2>
+
+        <div class="editorial-body">
+          <p class="reveal-item">
+            Cuando conozco a alguien puedo abrirme muy rápido. Tengo mucha confianza con casi todo el mundo al principio.
+          </p>
+
+          <p class="reveal-item emphatic-text">
+            Pero eso <span class="interactive-secret" tabindex="0" role="button" data-secret="La amabilidad inicial es cortesía; el acceso real se gana con los meses y las acciones.">no significa que ya estés dentro</span>.
+          </p>
+
+          <!-- Interactive Radar of Micro-Signals -->
+          <div class="micro-signals-interactive reveal-item" id="micro-signals-module">
+            <div class="signals-header">
+              <div class="signals-label">MATRIZ DE PERCEPCIÓN EN TIEMPO REAL</div>
+              <p class="signals-instruction">Toca o pasa el cursor por los vectores de observación:</p>
+            </div>
+
+            <div class="signals-grid">
+              <button type="button" class="signal-card" data-detail="Cómo modulas tus palabras, qué silencios evitas y qué ritmo usas.">
+                <span class="signal-icon">🎙</span>
+                <strong class="signal-name">Cómo hablas</strong>
+                <span class="signal-hint">Detectar cadencia</span>
+              </button>
+
+              <button type="button" class="signal-card" data-detail="Hacia dónde va la vista cuando te incomodas o intentas recordar.">
+                <span class="signal-icon">👁</span>
+                <strong class="signal-name">Cómo me miras</strong>
+                <span class="signal-hint">Análisis de contacto</span>
+              </button>
+
+              <button type="button" class="signal-card" data-detail="El tono, el respeto, la intención detrás de cada frase.">
+                <span class="signal-icon">🧭</span>
+                <strong class="signal-name">Cómo te diriges a mí</strong>
+                <span class="signal-hint">Postura relacional</span>
+              </button>
+
+              <button type="button" class="signal-card" data-detail="Micro-gestos espontáneos ante situaciones imprevistas o preguntas directas.">
+                <span class="signal-icon">⚡️</span>
+                <strong class="signal-name">Cómo reaccionas</strong>
+                <span class="signal-hint">Respuesta visceral</span>
+              </button>
+
+              <button type="button" class="signal-card" data-detail="Alteraciones de tono, velocidad o tartamudeo cuando hay tensión.">
+                <span class="signal-icon">〰️</span>
+                <strong class="signal-name">Cambio al estar nervioso</strong>
+                <span class="signal-hint">Inestabilidad</span>
+              </button>
+
+              <button type="button" class="signal-card highlight" data-detail="Incluso cosas tan pequeñas como si respiras diferente cuando estás nervioso.">
+                <span class="signal-icon">🫁</span>
+                <strong class="signal-name">La respiración</strong>
+                <span class="signal-hint">Micro-señal física</span>
+              </button>
+            </div>
+
+            <div class="signal-output-box" id="signal-output-box" aria-live="polite">
+              <span class="output-prefix">// ANÁLISIS ACTIVO:</span>
+              <p class="output-text" id="signal-output-text">Selecciona una señal para ver cómo se procesa.</p>
+            </div>
+          </div>
+
+          <div class="thought-card reveal-item">
+            <p class="quote-style">
+              “Si algo no coincide. Si estás mintiendo. Si estás siendo completamente honesto.”
+            </p>
+            <p class="footnote-style">
+              Observo muchísimo. Y sobrepienso demasiado. Así que sí: mientras tú estás teniendo una conversación normal, yo ya estoy analizando veinte cosas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: CONFIAR -->
+    <section class="chapter-section" id="cap-03" data-chapter-index="3" data-chapter-title="03 // CONFIAR">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">03</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">CONFIAR</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          Existe una diferencia enorme entre que alguien me caiga bien y que alguien se vuelva <span class="highlight-purple">importante para mí</span>.
+        </h2>
+
+        <div class="editorial-body">
+          <div class="split-concept-card reveal-item">
+            <div class="concept-column left-side">
+              <span class="concept-tag">LA FILA DE ESPERA</span>
+              <p>Para llegar ahí hay una fila de espera.</p>
+              <p class="emphatic-small">Y normalmente casi todos se caen de la pendiente.</p>
+            </div>
+            <div class="concept-divider" aria-hidden="true"></div>
+            <div class="concept-column right-side">
+              <span class="concept-tag">EL VERDADERO MUNDO</span>
+              <p>Para ser alguien importante tienes que entenderme.</p>
+              <p class="dim-small">No solamente al Diego que cuento. No al Diego de las redes. No al Diego que aparece cuando hay gente.</p>
+            </div>
+          </div>
+
+          <div class="solitude-manifesto reveal-item">
+            <h3 class="solitude-title">Tienes que entender mi mundo en soledad:</h3>
+            <div class="solitude-tags">
+              <span class="s-tag">A dónde voy</span>
+              <span class="s-tag">Con quién estoy</span>
+              <span class="s-tag">Qué hago</span>
+              <span class="s-tag">Qué pienso</span>
+              <span class="s-tag highlight-purple">Qué no cuento</span>
+            </div>
+            <p class="solitude-note">
+              Ese mundo es mucho más difícil de conocer. Y entrar ahí no es sencillo.
+            </p>
+          </div>
+
+          <!-- Free Trial Interactive Card -->
+          <div class="access-trial-box reveal-item">
+            <div class="trial-header">
+              <span class="trial-badge">ESTADO DEL ACCESO</span>
+              <span class="trial-code">ERR_FREE_TRIAL_ONLY</span>
+            </div>
+            <p class="trial-quote">
+              “De hecho, muchas veces puedes pensar que ya estás dentro y todavía no lo estás. <br>
+              <span class="interactive-secret" tabindex="0" role="button" data-secret="La prueba gratuita es cortesía temporal. Si no hay consistencia, el acceso expira silenciosamente.">Tal vez solamente tuviste una prueba gratuita.</span>”
+            </p>
+            <div class="trial-pricing-analogy">
+              <p>Porque para mí estar dentro no tiene que ver con dinero. Ni con dólares. Ni con pesos.</p>
+              <strong class="trial-punchline">Tiene que ver con confianza. Y la confianza cuesta. Mucho.</strong>
+            </div>
+          </div>
+
+          <div class="lie-detector-section reveal-item">
+            <h3 class="lie-title">Sobre la detección y el silencio</h3>
+            <p>
+              Y hay algo más. Yo sé mentir. No lo hago muchas veces. Pero sé hacerlo. Y precisamente por eso creo que puedo detectar bastante bien cuando alguien más lo hace.
+            </p>
+            <div class="investigation-dialogue">
+              <div class="speech-bubble user-bubble">
+                <span class="bubble-speaker">Tú:</span>
+                <span class="bubble-text">“¿Me creíste?”</span>
+              </div>
+              <div class="speech-bubble diego-bubble">
+                <span class="bubble-speaker">Diego:</span>
+                <span class="bubble-text">“Sí.”</span>
+              </div>
+              <div class="investigation-subtext">
+                <p>Tal vez deberías preguntarte si realmente te creí.</p>
+                <p class="dim-micro">Si me preguntas algo, probablemente sé más de lo que estoy diciendo. Y cuando no digo nada, no necesariamente significa que no sé. A veces significa que estoy investigando.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: PERMANECER -->
+    <section class="chapter-section" id="cap-04" data-chapter-index="4" data-chapter-title="04 // PERMANECER">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">04</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">PERMANECER</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          En las buenas está todo el mundo. <br>
+          <span class="highlight-blue">En las malas es cuando descubres quién está.</span>
+        </h2>
+
+        <div class="editorial-body">
+          <div class="thought-card loyalty-card reveal-item">
+            <p class="loyalty-lead">
+              Para mí una de las cosas más importantes en una persona es que se quede. Que me soporte. Que esté conmigo.
+            </p>
+            <p class="loyalty-sub">
+              También valoro muchísimo la <strong>transparencia</strong>. Incluso más que la honestidad entendida simplemente como “no mentir”.
+            </p>
+            <div class="transparency-rule">
+              <span class="rule-icon">🛡</span>
+              <p><strong>Quiero enterarme por ti. No por alguien más.</strong><br>
+              Porque si ocurre algo importante y tengo que descubrirlo por otra persona, probablemente ya cambió algo.</p>
+            </div>
+          </div>
+
+          <!-- Second Chances Breakdown -->
+          <div class="chances-breakdown reveal-item">
+            <h3 class="breakdown-title">Las oportunidades y sus leyes</h3>
+            <div class="chances-grid">
+              <div class="chance-card">
+                <span class="chance-num">2ª & 3ª</span>
+                <h4>Segundas y terceras oportunidades</h4>
+                <p>Puedo darlas. Pero no significa que las voy a regalar. Tienes que ganártelas.</p>
+              </div>
+              <div class="chance-card">
+                <span class="chance-num">0.5x</span>
+                <h4>El punto de reinicio</h4>
+                <p>Una segunda oportunidad no significa regresar al mismo lugar donde estabas. Puedes volver a entrar, pero tendrás que empezar desde mucho más atrás.</p>
+              </div>
+              <div class="chance-card warn-card">
+                <span class="chance-num">∞</span>
+                <h4>El punto de no retorno</h4>
+                <p><strong>Si me enseñas a vivir sin ti, puedo olvidarme de que existes.</strong> No porque nunca me hayas importado, sino porque una vez que aprendo a vivir sin alguien, ya no necesito que vuelva a ocupar ese lugar.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRABY TRIBUTE / SPECIAL CORNER -->
+          <div class="person-spotlight reveal-item">
+            <div class="spotlight-badge">HISTORIA DE PERMANENCIA REAL</div>
+            <h3 class="spotlight-title">Traby</h3>
+            <p class="spotlight-quote">
+              “Mi unica Mejor Amiga.”
+            </p>
+            <div class="spotlight-evolution">
+              <span class="evo-old">Antes decía: <em>“Yo no tengo amigos, solo compañeros .”</em></span>
+              <span class="evo-arrow">→</span>
+              <span class="evo-new">Corrección: <em>Solo tengo a mi mejor amiga, que se quedo incluso cuando yo la abandoné.</em></span>
+            </div>
+            <div class="spotlight-text">
+              <p>
+                Ella ha estado conmigo en las buenas y en las malas. Es la persona que se quedó cuando yo me fui. Con ella hice cosas que nunca pensé hacer. Ella sabe cosas que no están en esta página; probablemente sabe partes de mí que nunca escribiría aquí.
+              </p>
+              <p class="spotlight-conclusion">
+                Nos peleamos. Nos enojamos. Hacemos muchas cosas juntos. Pero seguimos aquí. Eso es cómo entiendo una relación importante: <strong>no significa nunca pelear, significa no desaparecer simplemente porque hubo una pelea.</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="loyalty-axiom reveal-item">
+            <span class="axiom-label">MI CONCEPTO DE LEALTAD:</span>
+            <p class="axiom-body">
+              Quédate. Cuéntame lo que pasa. Confía en mí. Y hazlo también cuando no sea cómodo.<br>
+              <em>Decir “estoy contigo” cuando todo está bien es fácil. Lo difícil es demostrarlo cuando estar conmigo deja de ser conveniente.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: LAS VERSIONES -->
+    <section class="chapter-section" id="cap-05" data-chapter-index="5" data-chapter-title="05 // LAS VERSIONES">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">05</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">LAS VERSIONES</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          No creo que exista una sola versión de Diego. <br>
+          <span class="highlight-purple">Yo decido qué cara mostrar.</span>
+        </h2>
+
+        <div class="editorial-body">
+          <p class="reveal-item">
+            No me considero simplemente una “buena persona”. No creo que las personas funcionemos así de fácil.
+          </p>
+
+          <!-- Interactive Version Explorer -->
+          <div class="version-matrix-interactive reveal-item" id="version-matrix">
+            <div class="matrix-tabs" role="tablist" aria-label="Versiones de Diego">
+              <button type="button" class="matrix-tab active" role="tab" aria-selected="true" aria-controls="panel-v1" id="tab-v1" data-version="neutral">
+                <span class="tab-indicator"></span>
+                01. Versión Neutral
+              </button>
+              <button type="button" class="matrix-tab" role="tab" aria-selected="false" aria-controls="panel-v2" id="tab-v2" data-version="entrega">
+                <span class="tab-indicator"></span>
+                02. Versión Entregada
+              </button>
+              <button type="button" class="matrix-tab" role="tab" aria-selected="false" aria-controls="panel-v3" id="tab-v3" data-version="limites">
+                <span class="tab-indicator"></span>
+                03. Límites & Firmeza
+              </button>
+            </div>
+
+            <div class="matrix-content-panels">
+              <!-- Panel 1 -->
+              <div class="matrix-panel active" id="panel-v1" role="tabpanel" aria-labelledby="tab-v1">
+                <div class="panel-header">
+                  <span class="panel-scope">ALCANCE: LA MAYORÍA</span>
+                  <span class="panel-status">ESTADO: PÚBLICO / CORDIAL</span>
+                </div>
+                <h3 class="panel-title">La versión normal y funcional</h3>
+                <p>
+                  La que aparece en conversaciones cotidianas, en redes y cuando simplemente estoy con alguien. Es amable, receptiva y divertida, pero mantiene una distancia de seguridad analítica.
+                </p>
+                <div class="panel-trait-list">
+                  <span class="p-trait">Conversación fluida</span>
+                  <span class="p-trait">Humor espontáneo</span>
+                  <span class="p-trait">Observación en segundo plano</span>
+                </div>
+              </div>
+
+              <!-- Panel 2 -->
+              <div class="matrix-panel" id="panel-v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
+                <div class="panel-header">
+                  <span class="panel-scope highlight-purple">ALCANCE: CÍRCULO ÍNTIMO SELECCIONADO</span>
+                  <span class="panel-status">ESTADO: COMPROMISO TOTAL</span>
+                </div>
+                <h3 class="panel-title">La versión que da absolutamente todo</h3>
+                <p>
+                  Con esas pocas personas puedo dar muchísimo, cuidar muchísimo y apoyar muchísimo. No solamente en relaciones: también en la escuela, proyectos, problemas personales, decisiones o simplemente estar presente cuando alguien lo necesita.
+                </p>
+                <div class="panel-trait-list">
+                  <span class="p-trait highlight-purple">Protección y lealtad</span>
+                  <span class="p-trait highlight-purple">Entrega total</span>
+                  <span class="p-trait highlight-purple">Constancia en las malas</span>
+                </div>
+              </div>
+
+              <!-- Panel 3 -->
+              <div class="matrix-panel" id="panel-v3" role="tabpanel" aria-labelledby="tab-v3" hidden>
+                <div class="panel-header">
+                  <span class="panel-scope highlight-blue">ALCANCE: QUIEN CRUZA LA LÍNEA</span>
+                  <span class="panel-status">ESTADO: TOLERANCIA CERO</span>
+                </div>
+                <h3 class="panel-title">La respuesta ante la traición o falta de respeto</h3>
+                <p>
+                  Puedo ser la persona más difícil que conozcas. Puedo hacerte la vida imposible si cruzas ciertos límites. Las dos caras existen en la misma persona.
+                </p>
+                <div class="panel-trait-list">
+                  <span class="p-trait highlight-blue">Corte de acceso tajante</span>
+                  <span class="p-trait highlight-blue">Memoria implacable</span>
+                  <span class="p-trait highlight-blue">Olvidar que existes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="thought-card punchline-card reveal-item">
+            <p>
+              “La diferencia está en <strong>quién eres tú para mí</strong> y en <strong>qué versión de mí decidí mostrarte</strong>.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06: CONTRADICCIONES -->
+    <section class="chapter-section" id="cap-06" data-chapter-index="6" data-chapter-title="06 // CONTRADICCIONES">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">06</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">CONTRADICCIONES</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          Tecnología, silencios y <span class="highlight-blue">cambios de ritmo</span>.
+        </h2>
+
+        <div class="editorial-body">
+          <div class="paradox-grid reveal-item">
+            <!-- Paradox 1 -->
+            <div class="paradox-box">
+              <div class="paradox-tag">PARADOJA 01 // MENSAJES</div>
+              <h3>Responder al instante sin vivir en el teléfono</h3>
+              <p>
+                Puedo amar la tecnología y al mismo tiempo no vivir pegado al teléfono. Puedo responder mensajes prácticamente al instante, pero <strong>solamente desde el momento en que veo el mensaje. No desde el momento en que tú lo mandaste.</strong>
+              </p>
+              <span class="micro-note">Mi iPad o tableta están para trabajo. ¿Y la MacBook?... Bueno, de esa mejor no hablamos.</span>
+            </div>
+
+            <!-- Paradox 2 -->
+            <div class="paradox-box">
+              <div class="paradox-tag">PARADOJA 02 // ECOSISTEMA</div>
+              <h3>De detractor a obsesivo de Apple</h3>
+              <p>
+                Durante 15 años defendí Android y Windows. Después recibí dos regalos: una MacBook Pro de 14" y una iMac. Al principio las desprecié. Después las usé. Y no hubo vuelta atrás.
+              </p>
+              <div class="machine-specs">
+                <span class="spec-chip">MacBook Pro M5 Pro</span>
+                <span class="spec-chip">1 TB Almacenamiento</span>
+                <span class="spec-chip">Coded Here</span>
+              </div>
+            </div>
+
+            <!-- Paradox 3 -->
+            <div class="paradox-box full-width">
+              <div class="paradox-tag">PARADOJA 03 // LA REGLA DEL IPHONE 20</div>
+              <h3>El manual para comprar cualquier cosa</h3>
+              <p>
+                Tengo una regla para mi primer iPhone: <strong>Será el iPhone 20</strong>. (Actualmente estamos en el iPhone 17).
+              </p>
+              <div class="quote-apple-insight">
+                <p><em>“Apple no vende teléfonos a los ricos; les vende a los pobres la sensación de ser ricos.”</em></p>
+                <span class="insight-detail">Esa idea se me quedó tanto que terminé escribiendo un manual para comprar cualquier cosa. Porque comprar algo también es una decisión que merece pensarse.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Book Humor Section -->
+          <div class="humor-book-strip reveal-item">
+            <div class="dialogue-cloud">
+              <p class="dialogue-q">“¿Cómo que no lees libros?”</p>
+              <p class="dialogue-a"><strong>Chócala. Yo tampoco.</strong></p>
+            </div>
+
+            <div class="book-confession">
+              <p>
+                En mi vida he leído muy pocos. Entre ellos: <em>Hábitos Atómicos</em> y <em>Click, Tap, Tap: La guía definitiva del marketing digital</em>.
+              </p>
+              <p>
+                Este último se convirtió en mi favorito prácticamente desde que supe que existía. Ni siquiera necesitaba terminarlo para decidir que me gustaba. ¿Por qué? Porque lo escribió <strong>Juan Lombana</strong>.
+              </p>
+              <p class="absurd-analogy">
+                Es una persona que admiro. <span class="highlight-purple">Así como probablemente tú admiras a Spider-Man.</span> Sí. Esa es la comparación que se me ocurrió. No todo tiene que ser solemne.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07: SOÑAR -->
+    <section class="chapter-section" id="cap-07" data-chapter-index="7" data-chapter-title="07 // SOÑAR">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">07</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">SOÑAR</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          Cualquiera prefiere vivir como todos. <br>
+          <span class="highlight-purple">Pero no cualquiera deja todo todo para vuvir como lo hasen pocos.</span>
+        </h2>
+
+        <div class="editorial-body">
+          <div class="dreamer-manifesto reveal-item">
+            <p class="lead-manifesto">
+              Creo mucho en los sueños. Y sé que soñar no es fácil. El mundo tiene una costumbre bastante curiosa: <strong>cuando alguien intenta hacer algo diferente, muchas veces le llaman loco.</strong> Supongo que hay que aprender a vivir con eso.
+            </p>
+
+            <!-- Funnel of 1000 people -->
+            <div class="people-funnel">
+              <div class="funnel-tier tier-1000">
+                <span class="funnel-count">1000</span>
+                <span class="funnel-desc">Personas que inicialmente apoyan un sueño</span>
+              </div>
+              <div class="funnel-arrow">↓</div>
+              <div class="funnel-tier tier-100">
+                <span class="funnel-count">100</span>
+                <span class="funnel-desc">Personas que te animan con palabras</span>
+              </div>
+              <div class="funnel-arrow">↓</div>
+              <div class="funnel-tier tier-10">
+                <span class="funnel-count">10</span>
+                <span class="funnel-desc highlight-purple">Personas que realmente permanecen a tu lado</span>
+              </div>
+            </div>
+
+            <div class="funnel-conclusion">
+              <p>
+                Y aun así tienes que seguir buscando. No porque necesites que todos crean en ti. Sino porque necesitas encontrar a los que sí.
+              </p>
+              <p class="punch-finish">
+                <strong>No quiero tener a todo el mundo dentro. Quiero saber quién merece estarlo.</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 08: LOS TRES COLORES -->
+    <section class="chapter-section" id="cap-08" data-chapter-index="8" data-chapter-title="08 // LOS COLORES">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">08</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">LOS COLORES</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          Negro. Azul. Morado. <br>
+          <span class="highlight-blue">Cada uno con una filosofía e historia detrás.</span>
+        </h2>
+
+        <div class="editorial-body">
+          <p class="reveal-item">
+            No son colores elegidos al azar. Representan tres partes fundamentales de cómo entiendo el mundo.
+          </p>
+
+          <!-- Interactive Color Philosophy Explorer -->
+          <div class="color-philosophy-module reveal-item" id="color-module">
+            <div class="color-selector-bar">
+              <button type="button" class="color-btn btn-black active" data-color="black" aria-label="Explorar el color Negro">
+                <span class="color-swatch swatch-black"></span>
+                <span class="color-title">01 // NEGRO</span>
+              </button>
+              <button type="button" class="color-btn btn-blue" data-color="blue" aria-label="Explorar el color Azul">
+                <span class="color-swatch swatch-blue"></span>
+                <span class="color-title">02 // AZUL</span>
+              </button>
+              <button type="button" class="color-btn btn-purple" data-color="purple" aria-label="Explorar el color Morado">
+                <span class="color-swatch swatch-purple"></span>
+                <span class="color-title">03 // MORADO</span>
+              </button>
+            </div>
+
+            <div class="color-display-stage" id="color-stage">
+              <!-- Black Card (Default) -->
+              <div class="color-story-card active" id="story-black">
+                <div class="story-tag">ORIGEN & PROFUNDIDAD</div>
+                <h3 class="story-title">El Negro: El lado oscuro y el silencio</h3>
+                <p class="story-text">
+                  “El negro me conecta con el lado oscuro. Es el espacio donde no hay distracciones, donde observo sin ser visto y donde las ideas se cocinan antes de salir a la luz.”
+                </p>
+                <div class="story-meta">
+                  <span>Significado: Protección / Sobriedad / Silencio</span>
+                </div>
+              </div>
+
+              <!-- Blue Card -->
+              <div class="color-story-card" id="story-blue" hidden>
+                <div class="story-tag">IDENTIDAD & CALMA</div>
+                <h3 class="story-title">El Azul: Elección, tranquilidad y pasión</h3>
+                <p class="story-text">
+                  “El azul fue el color que yo elegí. Además es el color de mi equipo de fútbol, el Cruz Azul. Pero también refleja la tranquilidad, la calma analítica y la claridad mental.”
+                </p>
+                <div class="story-meta">
+                  <span>Significado: Cruz Azul / Claridad / Serenidad</span>
+                </div>
+              </div>
+
+              <!-- Purple Card -->
+              <div class="color-story-card" id="story-purple" hidden>
+                <div class="story-tag">MAGIA & CONEXIÓN</div>
+                <h3 class="story-title">El Morado: El más importante y el último en llegar</h3>
+                <p class="story-text">
+                  “El más importante y el último en llegar. Representa una conexión con este mundo y el mundo mágico; quien dice quién soy y me recuerda por quién y con quién empecé este sueño.<br><br>
+                  <em>‘¿El morado es de niña?’</em> Estamos en 2026 y el morado se queda porque sí.”
+                </p>
+                <div class="story-meta">
+                  <span>Significado: Conexión Mágica / El Origen del Sueño / 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 09: LO QUE NO VES -->
+    <section class="chapter-section" id="cap-09" data-chapter-index="9" data-chapter-title="09 // LO QUE NO VES">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">09</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">LO QUE NO VES</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          Hay cosas que simplemente <span class="highlight-purple">no pertenecen a esta página</span>.
+        </h2>
+
+        <div class="editorial-body">
+          <div class="privacy-boundary-box reveal-item">
+            <div class="boundary-header">
+              <span class="boundary-icon">🔒</span>
+              <span class="boundary-tag">NIVEL RESTRINGIDO // CAPAS PRIVADAS</span>
+            </div>
+            <p class="boundary-lead">
+              También existe una parte de mi vida que probablemente no debería estar aquí: <strong>mi vida amorosa y mis batallas no públicas</strong>.
+            </p>
+            <p class="boundary-body">
+              Si quieres saber sobre eso, probablemente habrá otra página. Porque esta página no es para contarte todo; es para que descubras las piezas.
+            </p>
+            <div class="access-levels-visual">
+              <div class="lvl-item active">
+                <span class="lvl-num">LVL 01</span>
+                <span class="lvl-name">Pensamiento & Filosofía</span>
+                <span class="lvl-status">Desbloqueado aquí</span>
+              </div>
+              <div class="lvl-item active">
+                <span class="lvl-num">LVL 02</span>
+                <span class="lvl-name">Observación & Criterios</span>
+                <span class="lvl-status">Desbloqueado aquí</span>
+              </div>
+              <div class="lvl-item locked">
+                <span class="lvl-num">LVL 03</span>
+                <span class="lvl-name">Vida Amorosa & Vulnerabilidad</span>
+                <span class="lvl-status">Privado / Espacios Externos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10: TODAVÍA NO TERMINA -->
+    <section class="chapter-section chapter-final" id="cap-10" data-chapter-index="10" data-chapter-title="10 // TODAVÍA NO TERMINA">
+      <div class="section-container">
+        <div class="chapter-badge">
+          <span class="badge-index">10</span>
+          <span class="badge-line"></span>
+          <span class="badge-topic">TODAVÍA NO TERMINA</span>
+        </div>
+
+        <h2 class="editorial-headline reveal-item">
+          ¿Ya crees que me conoces? <br>
+          <span class="highlight-blue">Probablemente no.</span>
+        </h2>
+
+        <div class="editorial-body">
+          <div class="thought-card final-synthesis-card reveal-item">
+            <p class="final-lead">
+              No creo que una persona pueda resumirse en cinco adjetivos.
+            </p>
+            <p class="final-body">
+              No soy solamente inteligente. No soy solamente creativo. No soy solamente ambicioso. No soy solamente alguien que piensa demasiado. No soy solamente alguien que quiere hacer cosas diferentes.
+            </p>
+            <p class="final-body bold-purple">
+              Soy todas esas cosas. Y también sus contradicciones.
+            </p>
+          </div>
+
+          <div class="final-manifesto-lines reveal-item">
+            <p>Así que no voy a decirte quién soy. Voy a dejar que lo descubras.</p>
+            <div class="staircase-words">
+              <span>Una página.</span>
+              <span>Una idea.</span>
+              <span>Una historia.</span>
+              <span>Una contradicción.</span>
+              <span>Una persona.</span>
+              <span>Una decisión.</span>
+              <span>Una versión.</span>
+            </div>
+            <p class="final-reflection">
+              Y quizá, cuando termines, todavía no tengas una respuesta completa. Eso estaría bien. <strong>Porque probablemente yo tampoco la tengo. La diferencia es que sigo descubriéndola.</strong>
+            </p>
+          </div>
+
+          <!-- Experience Restart Mechanism -->
+          <div class="restart-experience-wrap reveal-item">
+            <button type="button" class="restart-btn" id="restart-btn" aria-label="Volver a empezar la experiencia">
+              <span class="restart-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+              </span>
+              <span class="restart-text">VOLVER A ENTRAR</span>
+            </button>
+            <span class="restart-hint">Reinicia el ciclo con una perspectiva diferente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Secret Popover Layer -->
+  <aside class="secret-popover" id="secret-popover" role="dialog" aria-modal="false" aria-label="Detalle descubierto" hidden>
+    <div class="popover-inner">
+      <span class="popover-tag">// DETALLE REVELADO</span>
+      <p class="popover-text" id="popover-text"></p>
+      <button type="button" class="popover-close-btn" id="popover-close-btn" aria-label="Cerrar detalle">Entendido</button>
+    </div>
+  </aside>
+
+  <!-- Notification Toast for Micro-Interactions -->
+  <div class="notification-toast" id="notification-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="app.js"></script>
+</body>
+</html>
